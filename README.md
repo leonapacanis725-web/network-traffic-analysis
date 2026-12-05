@@ -4,8 +4,7 @@
 
 Inspect network configuration, routing, socket activity, DNS resolution, and captured packets in a Linux environment. The goal is to connect command-line network inspection with packet-level evidence and practice explaining what each observation does—and does not—prove.
 
-## Environment & Tools
-
+## Environment
 - Linux environment using the `eth0` network interface
 - `ip` for interface and route inspection
 - `ss` for socket and connection inspection
@@ -14,8 +13,7 @@ Inspect network configuration, routing, socket activity, DNS resolution, and cap
 - `curl` for generating an HTTPS request
 - Wireshark display filtering and `dumpcap` for packet capture
 
-## Methodology & Commands
-
+## Commands & Evidence
 1. Inspect interface state and addressing with `ip addr show eth0`.
 2. Review the routing table and default gateway with `ip route`.
 3. Test gateway reachability with `ping -c 4 100.115.92.193`.
@@ -25,8 +23,7 @@ Inspect network configuration, routing, socket activity, DNS resolution, and cap
 7. List available packet-capture interfaces with `dumpcap -D`, then capture a limited sample using `sudo dumpcap -i eth0 -c 10`.
 8. Generate ICMP traffic with `ping -c 4 8.8.8.8` and isolate it in Wireshark with the display filter `icmp`.
 
-## Key Findings
-
+## Findings
 - The `eth0` interface was UP with IPv4 address `100.115.92.195/28`.
 - The directly connected subnet was `100.115.92.192/28`, with default gateway `100.115.92.193`.
 - Four ICMP echo requests to the default gateway received replies during the connectivity test.
@@ -37,8 +34,7 @@ Inspect network configuration, routing, socket activity, DNS resolution, and cap
 
 These observations describe the test environment and capture period only; they do not establish that the network was free of other activity or security issues.
 
-## Remediation / Security Takeaway
-
+## Defensive Takeaways
 - Confirm which interfaces, addresses, and routes are expected for the host before treating them as suspicious.
 - Identify the process associated with unexpected listening ports or connections rather than guessing from a port number alone.
 - Remember that socket listings are snapshots; use packet capture or continuous monitoring when investigating brief connections.
@@ -50,8 +46,7 @@ These observations describe the test environment and capture period only; they d
 
 - `findings.md` — Detailed observations, command notes, and Wireshark ICMP analysis.
 
-## Disclaimer
-
+## Limitations
 This project was performed in the user's own Linux learning environment for educational and defensive cybersecurity practice. Network addresses and results are observations from that environment at the time of testing; they may change.
 
 ## Continue Learning with Better Hacker
@@ -59,3 +54,7 @@ This project was performed in the user's own Linux learning environment for educ
 Explore the related free beginner lesson and hands-on practice:
 
 [Networking lesson](https://betterhacker.org/#networking-lesson) · [Network Analysis practice](https://betterhacker.org/#practice-network-analysis)
+
+## Portfolio Link
+
+[View the Leonard Apacanis Cybersecurity Portfolio](https://leonapacanis725-web.github.io/leonard-portfolio/) for the project overview and related investigation write-ups.
